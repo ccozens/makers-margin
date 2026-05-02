@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the authorised user can read/write their own data.
+    // The email check is enforced server-side via Firebase Admin in API routes.
+    // Client-side rules lock down to UID only.
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email == 'ccozens@gmail.com';
+    }
+  }
+}

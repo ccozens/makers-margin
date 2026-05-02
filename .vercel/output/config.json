@@ -1,0 +1,89 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": ".*",
+			"continue": true,
+			"transforms": [
+				{
+					"type": "request.query",
+					"op": "delete",
+					"target": {
+						"key": "__pathname"
+					}
+				}
+			]
+		},
+		{
+			"src": "/_app/immutable/.+",
+			"headers": {
+				"cache-control": "public, immutable, max-age=31536000"
+			}
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "/_app/immutable/.+",
+			"status": 404,
+			"continue": false
+		},
+		{
+			"src": "^/?(?:/__data.json)?$",
+			"dest": "/"
+		},
+		{
+			"src": "^/api/ebay/callback/?(?:/__data.json)?$",
+			"dest": "/api/ebay/callback"
+		},
+		{
+			"src": "^/api/ebay/connect/?(?:/__data.json)?$",
+			"dest": "/api/ebay/connect"
+		},
+		{
+			"src": "^/api/ebay/sync/?(?:/__data.json)?$",
+			"dest": "/api/ebay/sync"
+		},
+		{
+			"src": "^/api/etsy/callback/?(?:/__data.json)?$",
+			"dest": "/api/etsy/callback"
+		},
+		{
+			"src": "^/api/etsy/connect/?(?:/__data.json)?$",
+			"dest": "/api/etsy/connect"
+		},
+		{
+			"src": "^/api/etsy/sync/?(?:/__data.json)?$",
+			"dest": "/api/etsy/sync"
+		},
+		{
+			"src": "^/expenses/?(?:/__data.json)?$",
+			"dest": "/expenses"
+		},
+		{
+			"src": "^/recipes/?(?:/__data.json)?$",
+			"dest": "/recipes"
+		},
+		{
+			"src": "^/sales/?(?:/__data.json)?$",
+			"dest": "/sales"
+		},
+		{
+			"src": "^/sales/add/?(?:/__data.json)?$",
+			"dest": "/sales/add"
+		},
+		{
+			"src": "^/settings/?(?:/__data.json)?$",
+			"dest": "/settings"
+		},
+		{
+			"src": "^/tax/?(?:/__data.json)?$",
+			"dest": "/tax"
+		},
+		{
+			"src": "/.*",
+			"dest": "/![-]/catchall"
+		}
+	],
+	"overrides": {}
+}

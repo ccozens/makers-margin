@@ -1,0 +1,18 @@
+node_modules/
+.svelte-kit/
+.vite/
+dist/
+build/
+.DS_Store
+*.log
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling/cache
+.pnpm-store/
+.eslintcache
+.tsbuildinfo
+node_modules
